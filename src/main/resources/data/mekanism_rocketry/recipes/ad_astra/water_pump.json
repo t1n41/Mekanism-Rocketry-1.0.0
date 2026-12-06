@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DCD",
+    "DPD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "ad_astra:desh_ingot"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    },
+    "P": {
+      "item": "mekanism:electric_pump"
+    }
+  },
+  "result": {
+    "item": "ad_astra:water_pump"
+  }
+}

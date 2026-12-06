@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism_extras"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "mekanism_extras:alloys/thermonuclear"
+    },
+    "C": {
+      "tag": "forge:circuits/absolute"
+    },
+    "P": {
+      "tag": "forge:plates/ostrum"
+    }
+  },
+  "pattern": [
+    " P ",
+    "ACA",
+    " P "
+  ],
+  "result": {
+    "item": "mekanism_extras:supreme_control_circuit"
+  }
+}

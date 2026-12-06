@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H H",
+    "# #"
+  ],
+  "key": {
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "#": {
+      "item": "mekanism:ingot_steel"
+    }
+  },
+  "result": {
+    "item": "ad_astra:space_boots"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mekanism_rocketry:block/tank/supreme_mid_chemical_tank"
+    },
+    "facing=south": {
+      "model": "mekanism_rocketry:block/tank/supreme_mid_chemical_tank",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mekanism_rocketry:block/tank/supreme_mid_chemical_tank",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mekanism_rocketry:block/tank/supreme_mid_chemical_tank",
+      "y": -90
+    }
+  }
+}

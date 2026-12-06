@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "item": "mekanism_rocketry:desh_dirty_dust"
+    }
+  },
+  "output": {
+    "item": "mekanism_rocketry:desh_dust"
+  }
+}

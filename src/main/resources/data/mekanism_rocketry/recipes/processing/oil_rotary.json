@@ -1,0 +1,19 @@
+{
+ "type": "mekanism:rotary",
+ "fluidInput": {
+  "amount": 1,
+  "tag": "ad_astra:oil"
+ },
+ "gasOutput": {
+  "amount": 1,
+  "gas": "mekanism_rocketry:crude_oil"
+ },
+ "gasInput": {
+  "amount": 1,
+  "gas": "mekanism_rocketry:crude_oil"
+ },
+ "fluidOutput": {
+  "amount": 1,
+  "fluid": "ad_astra:oil"
+ }
+}

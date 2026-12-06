@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#E#",
+    "AFA"
+  ],
+  "key": {
+    "#": {
+      "item": "ad_astra:calorite_ingot"
+    },
+    "C": {
+      "tag": "forge:circuits/cosmic"
+    },
+    "E": {
+      "item": "ad_astra:ostrum_engine"
+    },
+    "A": {
+      "tag": "mekanism_extras:alloys/shining"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:calorite_engine"
+  }
+}

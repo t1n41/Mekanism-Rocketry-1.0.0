@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "ASA",
+    "DDD"
+  ],
+  "key": {
+    "E": {
+      "item": "ad_astra:etrionic_capacitor"
+    },
+    "C": {
+      "item": "mekanism:elite_control_circuit"
+    },
+    "A": {
+      "item": "mekanism:alloy_reinforced"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "D": {
+      "item": "ad_astra:desh_ingot"
+    }
+  },
+  "result": {
+    "item": "ad_astra:gravity_normalizer"
+  }
+}

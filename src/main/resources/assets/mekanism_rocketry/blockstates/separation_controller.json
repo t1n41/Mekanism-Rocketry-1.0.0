@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "mekanism_rocketry:block/separation_controller"}, "facing=east": {"model": "mekanism_rocketry:block/separation_controller", "y": 90}, "facing=south": {"model": "mekanism_rocketry:block/separation_controller", "y": 180}, "facing=west": {"model": "mekanism_rocketry:block/separation_controller", "y": 270}}}

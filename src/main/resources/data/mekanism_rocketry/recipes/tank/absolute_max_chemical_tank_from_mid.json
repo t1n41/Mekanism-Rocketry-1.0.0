@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekmm"
+    }
+  ],
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism:dynamic_tank"
+    },
+    "C": {
+      "item": "mekanism_rocketry:absolute_mid_chemical_tank"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ACA",
+    "ACA"
+  ],
+  "result": {
+    "item": "mekanism_rocketry:absolute_max_chemical_tank"
+  }
+}

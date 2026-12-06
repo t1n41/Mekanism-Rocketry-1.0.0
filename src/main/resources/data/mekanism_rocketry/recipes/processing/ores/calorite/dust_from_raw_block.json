@@ -1,0 +1,12 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "item": "ad_astra:raw_calorite_block"
+    }
+  },
+  "output": {
+    "count": 12,
+    "item": "mekanism_rocketry:calorite_dust"
+  }
+}

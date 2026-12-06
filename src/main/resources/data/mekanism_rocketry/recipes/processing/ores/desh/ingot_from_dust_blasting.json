@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "mekanism_rocketry:desh_dust"
+  },
+  "result": "ad_astra:desh_ingot",
+  "experience": 0.3,
+  "cookingtime": 100
+}

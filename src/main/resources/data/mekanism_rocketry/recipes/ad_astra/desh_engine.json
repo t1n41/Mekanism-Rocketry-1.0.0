@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#E#",
+    "AFA"
+  ],
+  "key": {
+    "#": {
+      "item": "ad_astra:desh_ingot"
+    },
+    "C": {
+      "tag": "forge:circuits/absolute"
+    },
+    "E": {
+      "item": "ad_astra:steel_engine"
+    },
+    "A": {
+      "tag": "mekanism_extras:alloys/radiance"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:desh_engine"
+  }
+}

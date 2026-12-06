@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "BIB",
+    "ECE"
+  ],
+  "key": {
+    "E": {
+      "item": "ad_astra:etrionic_capacitor"
+    },
+    "C": {
+      "item": "mekanism:elite_control_circuit"
+    },
+    "B": {
+      "tag": "ad_astra:ostrum_blocks"
+    },
+    "I": {
+      "item": "mekanism:basic_induction_cell"
+    }
+  },
+  "result": {
+    "item": "ad_astra:energizer"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "mekanism:purifying",
+  "chemicalInput": {
+    "amount": 1,
+    "gas": "mekanism:oxygen"
+  },
+  "itemInput": {
+    "ingredient": [
+      {
+        "item": "ad_astra:mars_ostrum_ore"
+      },
+      {
+        "item": "ad_astra:deepslate_ostrum_ore"
+      }
+    ]
+  },
+  "output": {
+    "count": 3,
+    "item": "mekanism_rocketry:ostrum_clump"
+  }
+}

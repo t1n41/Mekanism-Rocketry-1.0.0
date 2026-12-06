@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "ingredient": {
+      "item": "mekanism_rocketry:ostrum_clump"
+    }
+  },
+  "output": {
+    "item": "mekanism_rocketry:ostrum_dirty_dust"
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "active=false,facing=north": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=true,facing=north": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=false,facing=east": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=true,facing=east": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=false,facing=south": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=true,facing=south": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=false,facing=west": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  },
+  "active=true,facing=west": {
+   "model": "mekanism_rocketry:block/oil_refinery_empty"
+  }
+ }
+}

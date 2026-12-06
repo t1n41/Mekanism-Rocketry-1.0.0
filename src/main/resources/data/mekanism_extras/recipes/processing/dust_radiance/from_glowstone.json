@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism_extras"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "mekanism:compressing",
+  "chemicalInput": {
+    "amount": 1,
+    "gas": "mekanism:uranium_oxide"
+  },
+  "itemInput": {
+    "ingredient": {
+      "tag": "forge:dusts/desh"
+    }
+  },
+  "output": {
+    "item": "mekanism_extras:dust_radiance"
+  }
+}

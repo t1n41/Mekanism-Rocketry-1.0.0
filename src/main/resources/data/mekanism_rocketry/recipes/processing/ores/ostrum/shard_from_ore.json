@@ -1,0 +1,21 @@
+{
+  "type": "mekanism:injecting",
+  "chemicalInput": {
+    "amount": 1,
+    "gas": "mekanism:hydrogen_chloride"
+  },
+  "itemInput": {
+    "ingredient": [
+      {
+        "item": "ad_astra:mars_ostrum_ore"
+      },
+      {
+        "item": "ad_astra:deepslate_ostrum_ore"
+      }
+    ]
+  },
+  "output": {
+    "count": 4,
+    "item": "mekanism_rocketry:ostrum_shard"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mekanism_rocketry:desh_dust",
+    "mekanism_rocketry:ostrum_dust",
+    "mekanism_rocketry:calorite_dust"
+  ]
+}

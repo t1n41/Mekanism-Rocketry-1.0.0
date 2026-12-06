@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mekanism_rocketry:desh_clump",
+    "mekanism_rocketry:ostrum_clump",
+    "mekanism_rocketry:calorite_clump"
+  ]
+}

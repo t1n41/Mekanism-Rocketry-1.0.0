@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#J#",
+    "TNT",
+    "CEC"
+  ],
+  "key": {
+    "#": {
+      "item": "ad_astra:calorite_ingot"
+    },
+    "J": {
+      "item": "mekanism:jetpack"
+    },
+    "T": {
+      "item": "ad_astra:calorite_tank"
+    },
+    "N": {
+      "item": "ad_astra:netherite_space_suit"
+    },
+    "C": {
+      "item": "ad_astra:etrionic_capacitor"
+    },
+    "E": {
+      "item": "ad_astra:calorite_engine"
+    }
+  },
+  "result": {
+    "item": "ad_astra:jet_suit"
+  }
+}

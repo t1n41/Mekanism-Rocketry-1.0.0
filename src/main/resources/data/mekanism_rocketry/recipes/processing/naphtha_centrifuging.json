@@ -1,0 +1,11 @@
+{
+ "type": "mekanism:centrifuging",
+ "input": {
+  "amount": 2,
+  "gas": "mekanism_rocketry:crude_oil"
+ },
+ "output": {
+  "amount": 1,
+  "gas": "mekanism_rocketry:naphtha"
+ }
+}

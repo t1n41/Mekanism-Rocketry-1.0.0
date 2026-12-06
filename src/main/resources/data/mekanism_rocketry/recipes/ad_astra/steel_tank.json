@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#P#",
+    "#T#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mekanism:ingot_steel"
+    },
+    "P": {
+      "item": "ad_astra:gas_tank"
+    },
+    "T": {
+      "item": "mekmm:ultimate_max_chemical_tank"
+    }
+  },
+  "result": {
+    "item": "ad_astra:steel_tank"
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ACA",
+  "GSF",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "mekanism:alloy_atomic"
+  },
+  "C": {
+   "item": "mekanism:ultimate_control_circuit"
+  },
+  "G": {
+   "item": "mekanism:elite_chemical_tank"
+  },
+  "S": {
+   "item": "mekanism:steel_casing"
+  },
+  "F": {
+   "item": "mekanism:elite_fluid_tank"
+  },
+  "B": {
+   "tag": "forge:storage_blocks/steel"
+  }
+ },
+ "result": {
+  "item": "mekanism_rocketry:refinery_controller"
+ }
+}

@@ -1,0 +1,1 @@
+{"variants": {"axis=y": {"model": "mekanism_rocketry:block/refinery_pipe"}, "axis=z": {"model": "mekanism_rocketry:block/refinery_pipe_horizontal", "x": 90}, "axis=x": {"model": "mekanism_rocketry:block/refinery_pipe_horizontal", "x": 90, "y": 90}}}

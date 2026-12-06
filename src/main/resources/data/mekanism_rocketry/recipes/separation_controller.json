@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ATA",
+  "CSC",
+  "ABA"
+ ],
+ "key": {
+  "A": {
+   "item": "mekanism:alloy_atomic"
+  },
+  "T": {
+   "item": "mekanism:elite_chemical_tank"
+  },
+  "C": {
+   "item": "mekanism:ultimate_control_circuit"
+  },
+  "S": {
+   "item": "mekanism:steel_casing"
+  },
+  "B": {
+   "tag": "forge:storage_blocks/steel"
+  }
+ },
+ "result": {
+  "item": "mekanism_rocketry:separation_controller"
+ }
+}

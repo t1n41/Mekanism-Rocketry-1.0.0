@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "mekanism_rocketry:calorite_dust"
+  },
+  "result": "ad_astra:calorite_ingot",
+  "experience": 0.3,
+  "cookingtime": 200
+}

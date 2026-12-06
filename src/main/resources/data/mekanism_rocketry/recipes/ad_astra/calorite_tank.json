@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#P#",
+    "#T#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "ad_astra:calorite_ingot"
+    },
+    "P": {
+      "item": "ad_astra:ostrum_tank"
+    },
+    "T": {
+      "item": "mekanism_rocketry:cosmic_max_chemical_tank"
+    }
+  },
+  "result": {
+    "item": "ad_astra:calorite_tank"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#E#",
+    "AFA"
+  ],
+  "key": {
+    "#": {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    "C": {
+      "tag": "forge:circuits/supreme"
+    },
+    "E": {
+      "item": "ad_astra:desh_engine"
+    },
+    "A": {
+      "tag": "mekanism_extras:alloys/thermonuclear"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:ostrum_engine"
+  }
+}

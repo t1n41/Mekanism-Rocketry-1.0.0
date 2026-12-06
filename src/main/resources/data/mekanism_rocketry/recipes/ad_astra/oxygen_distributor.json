@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FGF",
+    "CLC",
+    "DOD"
+  ],
+  "key": {
+    "F": {
+      "item": "ad_astra:fan"
+    },
+    "G": {
+      "item": "ad_astra:large_gas_tank"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    },
+    "L": {
+      "item": "ad_astra:oxygen_loader"
+    },
+    "D": {
+      "item": "ad_astra:desh_ingot"
+    },
+    "O": {
+      "item": "ad_astra:oxygen_gear"
+    }
+  },
+  "result": {
+    "item": "ad_astra:oxygen_distributor"
+  }
+}

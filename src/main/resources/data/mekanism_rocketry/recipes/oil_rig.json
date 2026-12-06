@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RCR",
+  "PSP",
+  "RTR"
+ ],
+ "key": {
+  "R": {
+   "item": "mekanism:alloy_reinforced"
+  },
+  "C": {
+   "item": "mekanism:elite_control_circuit"
+  },
+  "P": {
+   "item": "mekanism:electric_pump"
+  },
+  "S": {
+   "item": "mekanism:steel_casing"
+  },
+  "T": {
+   "item": "mekanism:elite_fluid_tank"
+  }
+ },
+ "result": {
+  "item": "mekanism_rocketry:oil_rig"
+ }
+}

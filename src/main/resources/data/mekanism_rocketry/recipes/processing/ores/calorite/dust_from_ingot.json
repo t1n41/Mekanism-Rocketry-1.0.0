@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "ingredient": {
+      "item": "ad_astra:calorite_ingot"
+    }
+  },
+  "output": {
+    "item": "mekanism_rocketry:calorite_dust"
+  }
+}

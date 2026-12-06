@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " | ",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mekanism:ingot_steel"
+    },
+    "|": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    }
+  },
+  "result": {
+    "item": "ad_astra:rocket_nose_cone"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OFO",
+    "OCO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    }
+  },
+  "result": {
+    "item": "ad_astra:oxygen_sensor"
+  }
+}

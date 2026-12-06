@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:injecting",
+  "chemicalInput": {
+    "amount": 2,
+    "gas": "mekanism:hydrogen_chloride"
+  },
+  "itemInput": {
+    "ingredient": {
+      "item": "ad_astra:raw_desh_block"
+    }
+  },
+  "output": {
+    "count": 24,
+    "item": "mekanism_rocketry:desh_shard"
+  }
+}

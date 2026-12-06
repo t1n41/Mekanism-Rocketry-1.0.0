@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " | ",
+    "#C#",
+    "#|#"
+  ],
+  "key": {
+    "#": {
+      "item": "mekanism:ingot_steel"
+    },
+    "|": {
+      "item": "mekanism:ingot_steel"
+    },
+    "C": {
+      "item": "mekanism:basic_control_circuit"
+    }
+  },
+  "result": {
+    "item": "ad_astra:oxygen_gear"
+  }
+}

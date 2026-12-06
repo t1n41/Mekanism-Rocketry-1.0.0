@@ -1,0 +1,13 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "amount": 3,
+    "ingredient": {
+      "item": "ad_astra:raw_ostrum"
+    }
+  },
+  "output": {
+    "count": 4,
+    "item": "mekanism_rocketry:ostrum_dust"
+  }
+}

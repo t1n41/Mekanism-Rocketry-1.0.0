@@ -1,0 +1,21 @@
+{
+  "type": "mekanism:purifying",
+  "chemicalInput": {
+    "amount": 1,
+    "gas": "mekanism:oxygen"
+  },
+  "itemInput": {
+    "ingredient": [
+      {
+        "item": "ad_astra:moon_desh_ore"
+      },
+      {
+        "item": "ad_astra:deepslate_desh_ore"
+      }
+    ]
+  },
+  "output": {
+    "count": 3,
+    "item": "mekanism_rocketry:desh_clump"
+  }
+}

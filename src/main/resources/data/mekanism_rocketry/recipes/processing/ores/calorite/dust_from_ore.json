@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": [
+      {
+        "item": "ad_astra:venus_calorite_ore"
+      },
+      {
+        "item": "ad_astra:deepslate_calorite_ore"
+      }
+    ]
+  },
+  "output": {
+    "count": 2,
+    "item": "mekanism_rocketry:calorite_dust"
+  }
+}

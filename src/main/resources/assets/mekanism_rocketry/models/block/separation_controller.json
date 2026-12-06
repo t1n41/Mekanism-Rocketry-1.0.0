@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/orientable", "textures": {"front": "mekanism_rocketry:block/oil2/separation_controller", "side": "mekanism_rocketry:block/oil2/refinery_casing", "top": "mekanism_rocketry:block/oil2/refinery_pipe_end"}}

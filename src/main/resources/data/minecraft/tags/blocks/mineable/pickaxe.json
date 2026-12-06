@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "mekanism_rocketry:absolute_max_chemical_tank",
+    "mekanism_rocketry:absolute_mid_chemical_tank",
+    "mekanism_rocketry:cosmic_max_chemical_tank",
+    "mekanism_rocketry:cosmic_mid_chemical_tank",
+    "mekanism_rocketry:infinite_max_chemical_tank",
+    "mekanism_rocketry:infinite_mid_chemical_tank",
+    "mekanism_rocketry:oil_refinery",
+    "mekanism_rocketry:oil_rig",
+    "mekanism_rocketry:refinery_casing",
+    "mekanism_rocketry:refinery_controller",
+    "mekanism_rocketry:refinery_pipe",
+    "mekanism_rocketry:separation_controller",
+    "mekanism_rocketry:separation_tower",
+    "mekanism_rocketry:supreme_max_chemical_tank",
+    "mekanism_rocketry:supreme_mid_chemical_tank"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mekanism_rocketry:desh_shard",
+    "mekanism_rocketry:ostrum_shard",
+    "mekanism_rocketry:calorite_shard"
+  ]
+}

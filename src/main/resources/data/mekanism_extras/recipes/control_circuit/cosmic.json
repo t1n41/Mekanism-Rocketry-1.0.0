@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism_extras"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "mekanism_extras:alloys/shining"
+    },
+    "C": {
+      "tag": "forge:circuits/supreme"
+    },
+    "P": {
+      "tag": "forge:plates/calorite"
+    }
+  },
+  "pattern": [
+    " P ",
+    "ACA",
+    " P "
+  ],
+  "result": {
+    "item": "mekanism_extras:cosmic_control_circuit"
+  }
+}

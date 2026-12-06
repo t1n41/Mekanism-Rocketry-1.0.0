@@ -1,0 +1,11 @@
+build/
+.gradle/
+run/
+runclient/
+libs/
+out/
+*.iml
+.idea/
+.vscode/
+__pycache__/
+mekjar/

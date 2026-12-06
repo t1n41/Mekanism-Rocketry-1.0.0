@@ -1,0 +1,47 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "bonus_rolls": 0.0,
+   "rolls": 1.0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism_rocketry:oil_rig",
+     "functions": [
+      {
+       "function": "minecraft:copy_name",
+       "source": "block_entity"
+      },
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "op": "replace",
+         "source": "componentSecurity.owner",
+         "target": "mekData.owner"
+        },
+        {
+         "op": "replace",
+         "source": "componentSecurity.securityMode",
+         "target": "mekData.securityMode"
+        },
+        {
+         "op": "replace",
+         "source": "controlType",
+         "target": "mekData.controlType"
+        },
+        {
+         "op": "replace",
+         "source": "EnergyContainers",
+         "target": "mekData.EnergyContainers"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

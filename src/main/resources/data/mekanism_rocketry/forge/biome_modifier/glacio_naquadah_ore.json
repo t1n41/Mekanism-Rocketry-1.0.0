@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "ad_astra:glacio_snowy_barrens",
+    "ad_astra:glacio_ice_peaks"
+  ],
+  "features": [
+    "mekanism_rocketry:glacio_naquadah_ore",
+    "mekanism_rocketry:glacio_naquadah_ore_small"
+  ],
+  "step": "underground_ores"
+}

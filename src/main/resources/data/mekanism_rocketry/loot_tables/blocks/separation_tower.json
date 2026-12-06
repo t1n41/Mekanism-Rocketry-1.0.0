@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism_rocketry:separation_controller"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism_rocketry:refinery_casing",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism_rocketry:refinery_pipe",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 36
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

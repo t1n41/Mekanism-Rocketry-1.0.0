@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "PSP",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "mekanism:ingot_steel"
+    },
+    "C": {
+      "item": "mekanism:basic_control_circuit"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ad_astra:compressor"
+  }
+}

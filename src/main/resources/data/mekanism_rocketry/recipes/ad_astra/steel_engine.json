@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#E#",
+    "AFA"
+  ],
+  "key": {
+    "#": {
+      "item": "mekanism:ingot_steel"
+    },
+    "C": {
+      "item": "mekanism:ultimate_control_circuit"
+    },
+    "E": {
+      "item": "ad_astra:engine_frame"
+    },
+    "A": {
+      "tag": "mekanism:alloys/atomic"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:steel_engine"
+  }
+}

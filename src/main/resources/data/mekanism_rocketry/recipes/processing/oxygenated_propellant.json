@@ -1,0 +1,15 @@
+{
+ "type": "mekanism:chemical_infusing",
+ "leftInput": {
+  "amount": 1,
+  "gas": "mekanism_rocketry:hydrotreated_naphtha"
+ },
+ "rightInput": {
+  "amount": 2,
+  "gas": "mekanism:oxygen"
+ },
+ "output": {
+  "amount": 1,
+  "gas": "mekanism_rocketry:oxygenated_propellant"
+ }
+}

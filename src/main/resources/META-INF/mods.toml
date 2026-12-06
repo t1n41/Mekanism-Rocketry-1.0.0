@@ -1,0 +1,64 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+    modId="mekanism_rocketry"
+    version="1.0.0"
+    displayName="Mekanism: Rocketry"
+    authors="Sternik"
+    credits="Mekanism by aidancbrady and the Mekanism team (multiblock textures built from Mekanism assets, MIT License). Ad Astra by Terrarium (integration only, no Ad Astra assets included)."
+    displayURL="https://modrinth.com/mod/mekanism-rocketry-ad-astra-integration"
+    logoFile="logo.png"
+    description='''Ad Astra integration for Mekanism. Space travel runs on a real Mekanism industry.
+
+- Rocket fuel only from crude oil: Oil Drilling Rig -> Mekanism chemical chain -> Oil Refinery -> Separation Tower.
+- Three Mekanism-style multiblocks: Oil Drilling Rig (3x3x6), Oil Refinery (5x3x3), Separation Tower (4x4x10), with build guides in JEI.
+- Tier 3 and 4 rockets fly only on Cryo Fuel. Ad Astra Fuel Refinery and Cryo Freezer removed.
+- Ad Astra machines, engines, rocket tanks and space suits crafted from Mekanism parts and Mekanism Extras tiers.
+- Mekanism Extras tiers past Ultimate need planet materials: Desh (Moon), Ostrum (Mars), Calorite (Venus), Naquadah (Glacio).
+- Mekanism: More Machine Mid and Max Chemical Tanks in Absolute, Supreme, Cosmic and Infinite tiers.
+- Desh, Ostrum and Calorite processed in Mekanism machines (x2 / x3 / x4).'''
+
+[[dependencies.mekanism_rocketry]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="mekanism"
+    mandatory=true
+    versionRange="[10.4.16,10.5)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="ad_astra"
+    mandatory=true
+    versionRange="[1.15,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="mekanism_extras"
+    mandatory=true
+    versionRange="[1.5,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="mekanismaaa"
+    mandatory=false
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekanism_rocketry]]
+    modId="mekmm"
+    mandatory=true
+    versionRange="[1.2,)"
+    ordering="AFTER"
+    side="BOTH"
