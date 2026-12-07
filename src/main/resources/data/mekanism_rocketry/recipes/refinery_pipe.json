@@ -7,7 +7,7 @@
  ],
  "key": {
   "S": {
-   "tag": "forge:ingots/steel"
+   "item": "mekanism:ingot_steel"
   },
   "P": {
    "item": "mekanism:elite_pressurized_tube"
