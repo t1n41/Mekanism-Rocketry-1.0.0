@@ -2,6 +2,7 @@ package pl.sternik.mekrocketry.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import org.joml.Matrix4f;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -100,26 +101,43 @@ public class PlacementPreview {
         pose.translate(-cam.x, -cam.y, -cam.z);
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
 
-        VertexConsumer fill = buffers.getBuffer(RenderType.debugFilledBox());
-        for (int i = 0; i < positions.size(); i++) {
-            BlockPos p = positions.get(i);
-            boolean v = ok.get(i);
-            float r = v ? (all ? 0.2F : 0.9F) : 1.0F;
-            float g = v ? (all ? 1.0F : 0.6F) : 0.15F;
-            float b = v ? (all ? 0.4F : 0.2F) : 0.15F;
-            AABB box = new AABB(p).inflate(0.002);
-            LevelRenderer.addChainedFilledBoxVertices(pose, fill, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, r, g, b, v ? 0.25F : 0.45F);
-        }
-        buffers.endBatch(RenderType.debugFilledBox());
-
         AABB total = null;
         for (BlockPos p : positions) {
             total = total == null ? new AABB(p) : total.minmax(new AABB(p));
         }
+        float r = all ? 0.25F : 1.0F, gr = all ? 1.0F : 0.25F, b = all ? 0.45F : 0.25F;
+        VertexConsumer fill = buffers.getBuffer(RenderType.debugQuads());
+        Matrix4f m = pose.last().pose();
+        quadsBox(fill, m, total.inflate(0.003), r, gr, b, 0.12F);
+        for (int i = 0; i < positions.size(); i++) {
+            if (!ok.get(i)) {
+                quadsBox(fill, m, new AABB(positions.get(i)).inflate(0.006), 1.0F, 0.1F, 0.1F, 0.4F);
+            }
+        }
+        buffers.endBatch(RenderType.debugQuads());
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
-        LevelRenderer.renderLineBox(pose, lines, total.inflate(0.004), all ? 0.2F : 1.0F, all ? 1.0F : 0.2F, all ? 0.4F : 0.2F, 1.0F);
+        LevelRenderer.renderLineBox(pose, lines, total.inflate(0.004), r, gr, b, 1.0F);
         buffers.endBatch(RenderType.lines());
         pose.popPose();
+    }
+
+    private static void quadsBox(VertexConsumer c, Matrix4f m, AABB a, float r, float g, float b, float al) {
+        float x0 = (float) a.minX, y0 = (float) a.minY, z0 = (float) a.minZ, x1 = (float) a.maxX, y1 = (float) a.maxY, z1 = (float) a.maxZ;
+        float[][] f = {
+              {x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1},
+              {x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0},
+              {x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0},
+              {x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1},
+              {x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0},
+              {x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1}};
+        for (float[] q : f) {
+            for (int i = 0; i < 12; i += 3) {
+                c.vertex(m, q[i], q[i + 1], q[i + 2]).color(r, g, b, al).endVertex();
+            }
+            for (int i = 9; i >= 0; i -= 3) {
+                c.vertex(m, q[i], q[i + 1], q[i + 2]).color(r, g, b, al).endVertex();
+            }
+        }
     }
 
     private static boolean shouldPreview(Block block) {

@@ -74,11 +74,11 @@ public class CompressorGuiStyle {
                     continue;
                 }
             } else {
-                String n = slot.getClass().getSimpleName();
-                if (n.equals("BatterySlot")) {
+                String n = slot.getClass().getName();
+                if (n.contains("Battery")) {
                     x = 64;
                     y = 53;
-                } else if (n.equals("CustomSlot")) {
+                } else if (n.endsWith("CustomSlot")) {
                     x = 116;
                     y = 35;
                 } else {
@@ -136,8 +136,6 @@ public class CompressorGuiStyle {
         int y = screen.getGuiTop();
         try {
             moveSlots(screen);
-            // cover the Ad Astra energy bar with our own background
-            g.blit(BG, x + 150, y + 42, 150, 42, 13, 46, W, H);
             g.blit(BG, x + 72, y + 59, 72, 59, 15, 16, W, H);
             Object entity = field(screen.getClass(), "entity").get(screen);
             int cook = ((Number) call(entity, "cookTime")).intValue();
@@ -167,12 +165,41 @@ public class CompressorGuiStyle {
             return;
         }
         AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) event.getScreen();
-        int mx = event.getMouseX() - s.getGuiLeft();
-        int my = event.getMouseY() - s.getGuiTop();
+        GuiGraphics g = event.getGuiGraphics();
+        int x = s.getGuiLeft();
+        int y = s.getGuiTop();
+        // Ad Astra draws its own energy bar and battery slot after the background: cover them
+        g.blit(BG, x + 150, y + 42, 150, 42, 14, 41, W, H);
+        Object batterySlot = null;
+        try {
+            batterySlot = call(s.getMenu(), "getBatterySlot");
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+        }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        for (Slot slot : s.getMenu().slots) {
+            boolean battery = slot == batterySlot || slot.getClass().getName().contains("Battery");
+            boolean under = slot.container instanceof Inventory && slot.x == 152 && slot.y == 84;
+            if (!battery && !under) {
+                continue;
+            }
+            if (battery) {
+                g.blit(BG, x + slot.x - 1, y + slot.y - 1, slot.x - 1, slot.y - 1, 18, 18, W, H);
+            } else {
+                g.blit(SLOT, x + slot.x - 1, y + slot.y - 1, 0, 0, 18, 18, 18, 18);
+            }
+            if (slot.hasItem()) {
+                g.renderItem(slot.getItem(), x + slot.x, y + slot.y);
+                g.renderItemDecorations(s.getMinecraft().font, slot.getItem(), x + slot.x, y + slot.y);
+            }
+        }
+        g.pose().popPose();
+        int mx = event.getMouseX() - x;
+        int my = event.getMouseY() - y;
         if (mx >= 164 && mx < 170 && my >= 15 && my < 69) {
             try {
                 long[] e = energy(field(s.getClass(), "entity").get(s));
-                event.getGuiGraphics().renderTooltip(s.getMinecraft().font, Component.literal(String.format("%,d / %,d FE", e[0], e[1])),
+                g.renderTooltip(s.getMinecraft().font, Component.literal(String.format("%,d / %,d FE", e[0], e[1])),
                       event.getMouseX(), event.getMouseY());
             } catch (ReflectiveOperationException | RuntimeException ignored) {
             }
