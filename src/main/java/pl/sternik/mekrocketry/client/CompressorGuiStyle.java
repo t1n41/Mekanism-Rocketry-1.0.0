@@ -120,9 +120,116 @@ public class CompressorGuiStyle {
             set(AbstractContainerScreen.class, s, "f_97730_", 8);
             set(AbstractContainerScreen.class, s, "f_97731_", H - 94);
             moveSlots(s);
+            addTabs(event, s);
+            fixConfigWidgets(s, s.getGuiLeft(), s.getGuiTop());
         } catch (ReflectiveOperationException | RuntimeException e) {
             failed = true;
         }
+    }
+
+    private static final float[] ORANGE = {1.0F, 0.55F, 0.2F};
+    private static final float[] RED = {0.85F, 0.1F, 0.1F};
+
+    private static ResourceLocation mek(String path) {
+        return new ResourceLocation("mekanism", "gui/" + path + ".png");
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void addTabs(ScreenEvent.Init.Post event, AbstractContainerScreen<?> s) throws ReflectiveOperationException {
+        Object bar = field(s.getClass(), "optionsBarWidget").get(s);
+        java.util.List<?> buttons = java.util.List.of();
+        if (bar != null) {
+            buttons = new java.util.ArrayList<>((java.util.List<?>) field(bar.getClass(), "children").get(bar));
+            event.removeListener((net.minecraft.client.gui.components.events.GuiEventListener) bar);
+            ObfuscationReflectionHelper.<java.util.List<Object>, Screen>getPrivateValue(Screen.class, s, "f_169369_").remove(bar);
+        }
+        Object settings = buttons.size() > 0 ? buttons.get(0) : null;
+        Object redstone = buttons.size() > 1 ? buttons.get(1) : null;
+        Object entity = field(s.getClass(), "entity").get(s);
+        int x = s.getGuiLeft();
+        int y = s.getGuiTop();
+        Component na = Component.literal("Not available for this machine");
+        // left side
+        event.addListener(new MekTab(x - 26, y + 6, () -> mek("configuration"), false, null, () -> press(settings),
+              () -> Component.literal("Side Configuration")));
+        event.addListener(new MekTab(x - 26, y + 34, () -> mek("transporter_config"), false, null, null,
+              () -> Component.literal("Transporter Configuration: ").append(na)));
+        event.addListener(new MekTab(x - 26, y + 138, () -> mek("tabs/energy_info_fe"), true, null, null, () -> {
+            try {
+                long[] e = energy(entity);
+                return Component.literal(String.format("Energy: %,d / %,d FE", e[0], e[1]));
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                return null;
+            }
+        }));
+        // right side
+        event.addListener(new MekTab(x + W, y + 6, () -> mek("upgrade"), false, null, null,
+              () -> Component.literal("Upgrades: ").append(na)));
+        event.addListener(new MekTab(x + W, y + 34, () -> mek("public"), false, ORANGE, null,
+              () -> Component.literal("Security: ").append(na)));
+        event.addListener(new MekTab(x + W, y + 137, () -> mek(redstoneIcon(entity)), false, RED, () -> press(redstone),
+              () -> Component.literal("Redstone Control: " + redstoneName(entity))));
+    }
+
+    /** Areas of the side tabs, so JEI does not draw over them. */
+    public static java.util.Collection<net.minecraft.client.renderer.Rect2i> extraAreas() {
+        Screen screen = net.minecraft.client.Minecraft.getInstance().screen;
+        if (screen instanceof AbstractContainerScreen<?> s && isCompressor(s)) {
+            return java.util.List.of(new net.minecraft.client.renderer.Rect2i(s.getGuiLeft() - 26, s.getGuiTop(), 26, H),
+                  new net.minecraft.client.renderer.Rect2i(s.getGuiLeft() + W, s.getGuiTop(), 26, H));
+        }
+        return java.util.List.of();
+    }
+
+    private static void fixConfigWidgets(Screen s, int left, int top) {
+        for (Object r : ObfuscationReflectionHelper.<java.util.List<Object>, Screen>getPrivateValue(Screen.class, s, "f_169369_")) {
+            if (!(r instanceof net.minecraft.client.gui.components.AbstractWidget w)) {
+                continue;
+            }
+            String n = r.getClass().getName();
+            if (n.endsWith("EnergyBarWidget")) {
+                w.visible = false;
+                w.active = false;
+            } else if (n.endsWith("SlotWidget")) {
+                int rx = w.getX() - left;
+                if (rx < 70) {
+                    w.setPosition(w.getX() + 17, w.getY() - 41);
+                } else {
+                    w.setPosition(w.getX() + 21, w.getY() - 23);
+                }
+            }
+        }
+    }
+
+    private static void press(Object button) {
+        if (button instanceof net.minecraft.client.gui.components.AbstractButton b) {
+            b.onPress();
+        }
+    }
+
+    private static String redstoneMode(Object entity) {
+        try {
+            return String.valueOf(call(entity, "getRedstoneControl"));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return "ALWAYS_ON";
+        }
+    }
+
+    private static String redstoneIcon(Object entity) {
+        return switch (redstoneMode(entity)) {
+            case "ON_WHEN_POWERED" -> "redstone_control_high";
+            case "ON_WHEN_NOT_POWERED" -> "redstone_control_low";
+            default -> "redstone_control_disabled";
+        };
+    }
+
+    private static String redstoneName(Object entity) {
+        return switch (redstoneMode(entity)) {
+            case "ON_WHEN_POWERED" -> "High";
+            case "ON_WHEN_NOT_POWERED" -> "Low";
+            case "NEVER_ON" -> "Never";
+            default -> "Ignored";
+        };
     }
 
     @SubscribeEvent
@@ -180,7 +287,7 @@ public class CompressorGuiStyle {
         for (Slot slot : s.getMenu().slots) {
             boolean battery = slot == batterySlot || slot.getClass().getName().contains("Battery");
             boolean under = slot.container instanceof Inventory && slot.x == 152 && slot.y == 84;
-            if (!battery && !under) {
+            if ((!battery && !under) || !slot.isActive()) {
                 continue;
             }
             if (battery) {

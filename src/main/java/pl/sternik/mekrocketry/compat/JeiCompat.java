@@ -124,10 +124,31 @@ public class JeiCompat implements IModPlugin {
     }
 
     @Override
+    public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration reg) {
+        reg.addGlobalGuiHandler(new mezz.jei.api.gui.handlers.IGlobalGuiHandler() {
+            @Override
+            public java.util.Collection<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas() {
+                return pl.sternik.mekrocketry.client.CompressorGuiStyle.extraAreas();
+            }
+        });
+    }
+
+    @Override
     public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
         // zlozone maszyny nie maja receptur (powstaja z Configuratora na kontrolerze) - nie pokazujemy ich w JEI
         runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, java.util.List.of(
               new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.OIL_REFINERY.asItem()),
               new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.SEPARATION_TOWER.asItem())));
+        // Ad Astra steel is replaced by Mekanism steel everywhere
+        java.util.List<ItemStack> hide = new java.util.ArrayList<>();
+        for (String id : new String[]{"steel_ingot", "steel_nugget", "steel_block"}) {
+            net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra", id));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                hide.add(new ItemStack(item));
+            }
+        }
+        if (!hide.isEmpty()) {
+            runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hide);
+        }
     }
 }
