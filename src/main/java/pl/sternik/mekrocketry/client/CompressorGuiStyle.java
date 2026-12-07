@@ -76,13 +76,13 @@ public class CompressorGuiStyle {
             } else {
                 String n = slot.getClass().getSimpleName();
                 if (n.equals("BatterySlot")) {
-                    x = 56;
+                    x = 64;
                     y = 53;
                 } else if (n.equals("CustomSlot")) {
                     x = 116;
                     y = 35;
                 } else {
-                    x = 56;
+                    x = 64;
                     y = 17;
                 }
             }
