@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
     modId="mekanism_rocketry"
-    version="1.0.1"
+    version="1.0.2"
     displayName="Mekanism: Rocketry"
     authors="Sternik"
     credits="Mekanism by aidancbrady and the Mekanism team (multiblock textures built from Mekanism assets, MIT License). Ad Astra by Terrarium (integration only, no Ad Astra assets included)."

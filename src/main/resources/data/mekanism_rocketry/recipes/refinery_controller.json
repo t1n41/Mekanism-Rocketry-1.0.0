@@ -22,7 +22,7 @@
    "item": "mekanism:elite_fluid_tank"
   },
   "B": {
-   "tag": "forge:storage_blocks/steel"
+   "item": "mekanism:block_steel"
   }
  },
  "result": {
