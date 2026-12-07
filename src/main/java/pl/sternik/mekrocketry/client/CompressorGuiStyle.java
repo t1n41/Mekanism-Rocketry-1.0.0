@@ -25,7 +25,7 @@ import pl.sternik.mekrocketry.MekRocketry;
 public class CompressorGuiStyle {
 
     private static final String SCREEN = "earth.terrarium.adastra.client.screens.machines.CompressorScreen";
-    private static final ResourceLocation BG = new ResourceLocation("ad_astra", "textures/gui/container/compressor.png");
+    private static final ResourceLocation BG = new ResourceLocation(MekRocketry.MODID, "textures/gui/compressor.png");
     private static final ResourceLocation SLOT = new ResourceLocation("mekanism", "gui/slot/normal.png");
     private static final ResourceLocation POWER = new ResourceLocation("mekanism", "gui/bar/vertical_power.png");
     private static final ResourceLocation PROGRESS = new ResourceLocation(MekRocketry.MODID, "textures/gui/compressor_progress.png");
@@ -113,6 +113,7 @@ public class CompressorGuiStyle {
         try {
             AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) screen;
             field(screen.getClass(), "slotTexture").set(screen, SLOT);
+            field(screen.getClass(), "texture").set(screen, BG);
             int titleX = (W - screen.getMinecraft().font.width(screen.getTitle())) / 2;
             set(AbstractContainerScreen.class, s, "f_97728_", titleX);
             set(AbstractContainerScreen.class, s, "f_97729_", 6);
@@ -137,6 +138,7 @@ public class CompressorGuiStyle {
             moveSlots(screen);
             // cover the Ad Astra energy bar with our own background
             g.blit(BG, x + 150, y + 42, 150, 42, 13, 46, W, H);
+            g.blit(BG, x + 72, y + 59, 72, 59, 15, 16, W, H);
             Object entity = field(screen.getClass(), "entity").get(screen);
             int cook = ((Number) call(entity, "cookTime")).intValue();
             int total = ((Number) call(entity, "cookTimeTotal")).intValue();
