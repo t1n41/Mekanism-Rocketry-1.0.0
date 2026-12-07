@@ -5,7 +5,10 @@ import java.lang.reflect.Method;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ContainerScreenEvent;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -15,16 +18,18 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import pl.sternik.mekrocketry.MekRocketry;
 
 /**
- * Mekanism-style look for the Ad Astra Compressor screen: Mekanism slots, centred title,
- * Mekanism progress arrow and green energy bar. The background comes from resources.
+ * Gives the Ad Astra Compressor the layout and look of a Mekanism electric machine
+ * (Enrichment Chamber layout: input, energy slot, progress bar, output, vertical power bar).
  */
 @Mod.EventBusSubscriber(modid = MekRocketry.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class CompressorGuiStyle {
 
     private static final String SCREEN = "earth.terrarium.adastra.client.screens.machines.CompressorScreen";
+    private static final ResourceLocation BG = new ResourceLocation("ad_astra", "textures/gui/container/compressor.png");
     private static final ResourceLocation SLOT = new ResourceLocation("mekanism", "gui/slot/normal.png");
     private static final ResourceLocation POWER = new ResourceLocation("mekanism", "gui/bar/vertical_power.png");
     private static final ResourceLocation PROGRESS = new ResourceLocation(MekRocketry.MODID, "textures/gui/compressor_progress.png");
+    private static final int W = 176, H = 166;
     private static boolean failed;
 
     private static boolean isCompressor(Screen screen) {
@@ -50,6 +55,55 @@ public class CompressorGuiStyle {
         return m.invoke(o);
     }
 
+    private static void set(Class<?> owner, Object o, String srg, int v) {
+        ObfuscationReflectionHelper.setPrivateValue((Class) owner, o, v, srg);
+    }
+
+    private static void moveSlots(AbstractContainerScreen<?> s) {
+        for (Slot slot : s.getMenu().slots) {
+            int x, y;
+            if (slot.container instanceof Inventory) {
+                int i = slot.getContainerSlot();
+                if (i < 9) {
+                    x = 8 + i * 18;
+                    y = 142;
+                } else if (i < 36) {
+                    x = 8 + (i % 9) * 18;
+                    y = 84 + (i / 9 - 1) * 18;
+                } else {
+                    continue;
+                }
+            } else {
+                String n = slot.getClass().getSimpleName();
+                if (n.equals("BatterySlot")) {
+                    x = 56;
+                    y = 53;
+                } else if (n.equals("CustomSlot")) {
+                    x = 116;
+                    y = 35;
+                } else {
+                    x = 56;
+                    y = 17;
+                }
+            }
+            set(Slot.class, slot, "f_40220_", x);
+            set(Slot.class, slot, "f_40221_", y);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onInitPre(ScreenEvent.Init.Pre event) {
+        if (!isCompressor(event.getScreen())) {
+            return;
+        }
+        try {
+            set(AbstractContainerScreen.class, event.getScreen(), "f_97726_", W);
+            set(AbstractContainerScreen.class, event.getScreen(), "f_97727_", H);
+        } catch (RuntimeException e) {
+            failed = true;
+        }
+    }
+
     @SubscribeEvent
     public static void onInit(ScreenEvent.Init.Post event) {
         Screen screen = event.getScreen();
@@ -57,11 +111,14 @@ public class CompressorGuiStyle {
             return;
         }
         try {
-            field(screen.getClass(), "slotTexture").set(screen, SLOT);
             AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) screen;
-            int width = s.getXSize();
-            int titleX = (width - screen.getMinecraft().font.width(screen.getTitle())) / 2;
-            ObfuscationReflectionHelper.setPrivateValue(AbstractContainerScreen.class, s, titleX, "f_97728_");
+            field(screen.getClass(), "slotTexture").set(screen, SLOT);
+            int titleX = (W - screen.getMinecraft().font.width(screen.getTitle())) / 2;
+            set(AbstractContainerScreen.class, s, "f_97728_", titleX);
+            set(AbstractContainerScreen.class, s, "f_97729_", 6);
+            set(AbstractContainerScreen.class, s, "f_97730_", 8);
+            set(AbstractContainerScreen.class, s, "f_97731_", H - 94);
+            moveSlots(s);
         } catch (ReflectiveOperationException | RuntimeException e) {
             failed = true;
         }
@@ -77,24 +134,46 @@ public class CompressorGuiStyle {
         int x = screen.getGuiLeft();
         int y = screen.getGuiTop();
         try {
+            moveSlots(screen);
+            // cover the Ad Astra energy bar with our own background
+            g.blit(BG, x + 150, y + 42, 150, 42, 13, 46, W, H);
             Object entity = field(screen.getClass(), "entity").get(screen);
             int cook = ((Number) call(entity, "cookTime")).intValue();
             int total = ((Number) call(entity, "cookTimeTotal")).intValue();
             if (total > 0 && cook > 0) {
-                int w = Math.min(28, cook * 28 / total);
-                g.blit(PROGRESS, x + 66, y + 62, 0, 0, w, 8, 28, 8);
+                int w = Math.min(23, cook * 23 / total);
+                g.blit(PROGRESS, x + 87, y + 39, 0, 0, w, 7, 23, 7);
             }
-            Object storage = call(entity, "getEnergyStorage");
-            long stored = ((Number) call(storage, "getStoredEnergy")).longValue();
-            long max = ((Number) call(storage, "getMaxCapacity")).longValue();
-            // cover the Ad Astra bar, then draw the Mekanism one
-            g.fill(x + 150, y + 42, x + 164, y + 88, 0xFF404040);
-            if (max > 0 && stored > 0) {
-                int h = (int) Math.max(1, Math.min(46, stored * 46 / max));
-                g.blit(POWER, x + 150, y + 88 - h, 14, h, 0, 52 - h, 4, h, 4, 52);
+            long[] e = energy(entity);
+            if (e[1] > 0 && e[0] > 0) {
+                int h = (int) Math.max(1, Math.min(52, e[0] * 52 / e[1]));
+                g.blit(POWER, x + 165, y + 16 + 52 - h, 0, 52 - h, 4, h, 4, 52);
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
             failed = true;
+        }
+    }
+
+    private static long[] energy(Object entity) throws ReflectiveOperationException {
+        Object storage = call(entity, "getEnergyStorage");
+        return new long[]{((Number) call(storage, "getStoredEnergy")).longValue(), ((Number) call(storage, "getMaxCapacity")).longValue()};
+    }
+
+    @SubscribeEvent
+    public static void onRender(ScreenEvent.Render.Post event) {
+        if (!isCompressor(event.getScreen())) {
+            return;
+        }
+        AbstractContainerScreen<?> s = (AbstractContainerScreen<?>) event.getScreen();
+        int mx = event.getMouseX() - s.getGuiLeft();
+        int my = event.getMouseY() - s.getGuiTop();
+        if (mx >= 164 && mx < 170 && my >= 15 && my < 69) {
+            try {
+                long[] e = energy(field(s.getClass(), "entity").get(s));
+                event.getGuiGraphics().renderTooltip(s.getMinecraft().font, Component.literal(String.format("%,d / %,d FE", e[0], e[1])),
+                      event.getMouseX(), event.getMouseY());
+            } catch (ReflectiveOperationException | RuntimeException ignored) {
+            }
         }
     }
 }
