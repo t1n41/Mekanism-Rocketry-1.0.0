@@ -1,0 +1,12 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "output": {
+    "item": "ad_astra:iron_plate",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "ingredient": {
+      "tag": "ad_astra:desh_blocks"
+    }
+  },
+  "output": {
+    "item": "ad_astra:desh_plate",
+    "count": 9
+  }
+}
