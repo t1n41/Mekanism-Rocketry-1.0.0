@@ -4,7 +4,7 @@
   "pattern": [
     "#P#",
     "#T#",
-    "###"
+    "#C#"
   ],
   "key": {
     "#": {
@@ -15,6 +15,9 @@
     },
     "T": {
       "item": "mekanism_rocketry:absolute_max_chemical_tank"
+    },
+    "C": {
+      "tag": "forge:circuits/absolute"
     }
   },
   "result": {
