@@ -83,7 +83,7 @@ public final class TowerStructure {
     private static boolean matches(BlockState state, Part part, Level level, BlockPos pos) {
         return switch (part) {
             case CONTROLLER -> state.is(MRBlocks.SEPARATION_CONTROLLER.getBlock());
-            case CASING -> state.is(MRBlocks.REFINERY_CASING.getBlock());
+            case CASING -> state.is(mekanism.common.registries.MekanismBlocks.STEEL_CASING.getBlock());
             case PIPE -> state.is(MRBlocks.REFINERY_PIPE.getBlock());
             case AIR -> state.isAir() || state.canBeReplaced();
         };
@@ -92,7 +92,7 @@ public final class TowerStructure {
     private static Component partName(Part part) {
         return switch (part) {
             case CONTROLLER -> MRBlocks.SEPARATION_CONTROLLER.getBlock().getName();
-            case CASING -> MRBlocks.REFINERY_CASING.getBlock().getName();
+            case CASING -> mekanism.common.registries.MekanismBlocks.STEEL_CASING.getBlock().getName();
             case PIPE -> MRBlocks.REFINERY_PIPE.getBlock().getName();
             case AIR -> Component.literal("air");
         };

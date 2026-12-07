@@ -42,7 +42,6 @@ public class MekRocketry {
                     out.accept(MRBlocks.OIL_RIG);
                     out.accept(MRBlocks.REFINERY_CONTROLLER);
                     out.accept(MRBlocks.SEPARATION_CONTROLLER);
-                    out.accept(MRBlocks.REFINERY_CASING);
                     out.accept(MRBlocks.REFINERY_PIPE);
                     pl.sternik.mekrocketry.common.tank.ExtraTanks.BLOCKS.values().forEach(b -> out.accept(b));
                     for (var item : pl.sternik.mekrocketry.common.MRItems.ORE_PROCESSING) {

@@ -31,8 +31,6 @@ public class MRBlocks {
               .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.METAL);
     }
 
-    public static final BlockRegistryObject<net.minecraft.world.level.block.Block, net.minecraft.world.item.BlockItem> REFINERY_CASING =
-          BLOCKS.register("refinery_casing", () -> new net.minecraft.world.level.block.Block(partProps()));
     public static final BlockRegistryObject<net.minecraft.world.level.block.RotatedPillarBlock, net.minecraft.world.item.BlockItem> REFINERY_PIPE =
           BLOCKS.register("refinery_pipe", () -> new net.minecraft.world.level.block.RotatedPillarBlock(partProps().noOcclusion()));
     public static final BlockRegistryObject<pl.sternik.mekrocketry.common.oil.BlockRefineryController, net.minecraft.world.item.BlockItem> REFINERY_CONTROLLER =

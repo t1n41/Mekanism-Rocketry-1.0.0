@@ -15,11 +15,11 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "mekanism_rocketry:refinery_casing",
+     "name": "mekanism:steel_casing",
      "functions": [
       {
        "function": "minecraft:set_count",
-       "count": 17
+       "count": 16
       }
      ]
     }

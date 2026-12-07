@@ -35,7 +35,7 @@ public class JeiCompat implements IModPlugin {
 
     private static net.minecraft.world.level.block.state.BlockState part(Enum<?> p) {
         return switch (p.name()) {
-            case "CASING" -> pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CASING.getBlock().defaultBlockState();
+            case "CASING" -> mekanism.common.registries.MekanismBlocks.STEEL_CASING.getBlock().defaultBlockState();
             case "PIPE" -> pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE.getBlock().defaultBlockState();
             default -> null;
         };
@@ -52,7 +52,7 @@ public class JeiCompat implements IModPlugin {
                         return p == pl.sternik.mekrocketry.common.oil.RefineryStructure.Part.CONTROLLER ? rc : part(p);
                     },
                     JeiMultiblockCategory.list(new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CONTROLLER.asItem()),
-                          new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CASING.asItem(), pl.sternik.mekrocketry.common.oil.RefineryStructure.count(pl.sternik.mekrocketry.common.oil.RefineryStructure.Part.CASING)), new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE.asItem(), pl.sternik.mekrocketry.common.oil.RefineryStructure.count(pl.sternik.mekrocketry.common.oil.RefineryStructure.Part.PIPE))),
+                          new ItemStack(mekanism.common.registries.MekanismBlocks.STEEL_CASING.asItem(), pl.sternik.mekrocketry.common.oil.RefineryStructure.count(pl.sternik.mekrocketry.common.oil.RefineryStructure.Part.CASING)), new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE.asItem(), pl.sternik.mekrocketry.common.oil.RefineryStructure.count(pl.sternik.mekrocketry.common.oil.RefineryStructure.Part.PIPE))),
                     conf, "Right-click it with a Configurator"),
               new JeiMultiblockCategory.Structure(net.minecraft.network.chat.Component.literal("Separation Tower 4x4x10"), -1, 2, 10, 4,
                     (x, y, z) -> {
@@ -60,7 +60,7 @@ public class JeiCompat implements IModPlugin {
                         return p == pl.sternik.mekrocketry.common.oil.TowerStructure.Part.CONTROLLER ? tc : part(p);
                     },
                     JeiMultiblockCategory.list(new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.SEPARATION_CONTROLLER.asItem()),
-                          new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CASING.asItem(), pl.sternik.mekrocketry.common.oil.TowerStructure.count(pl.sternik.mekrocketry.common.oil.TowerStructure.Part.CASING)), new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE.asItem(), pl.sternik.mekrocketry.common.oil.TowerStructure.count(pl.sternik.mekrocketry.common.oil.TowerStructure.Part.PIPE))),
+                          new ItemStack(mekanism.common.registries.MekanismBlocks.STEEL_CASING.asItem(), pl.sternik.mekrocketry.common.oil.TowerStructure.count(pl.sternik.mekrocketry.common.oil.TowerStructure.Part.CASING)), new ItemStack(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE.asItem(), pl.sternik.mekrocketry.common.oil.TowerStructure.count(pl.sternik.mekrocketry.common.oil.TowerStructure.Part.PIPE))),
                     conf, "Right-click it with a Configurator")));
     }
 
@@ -98,15 +98,15 @@ public class JeiCompat implements IModPlugin {
         multiblocks(registration);
         String chain = "Rocket fuel is made only from crude oil. Oil Drilling Rig (or an Ad Astra oil well) -> Rotary Condensentrator: oil to Crude Oil gas -> Isotopic Centrifuge: 2 Crude Oil -> 1 Naphtha -> Chemical Infuser: Naphtha + Hydrogen -> Hydrotreated Naphtha -> Oil Refinery + Bio Fuel -> Rocket Fuel Blend -> Separation Tower: 5 mB Blend -> 4 mB Rocket Fuel + 1 mB Ethene.";
         String cryo = "Cryo Fuel: Hydrotreated Naphtha + 2 Oxygen in a Chemical Infuser -> Oxygenated Propellant -> Oil Refinery + Ice Shard -> Cryo Fuel. Tier 3 and 4 rockets fly only on Cryo Fuel.";
-        String build = "Oil Refinery is a 5x3x3 multiblock (5 wide, 3 deep, 3 high). Place the Refinery Controller in the middle of the front edge, facing you. Layer 1 (ground): 5x3 Refinery Casing with the controller in the front middle. Layers 2-3: two 2x2x2 tanks of Refinery Pipe Blocks in the back-left and back-right corners. Layer 2: one Refinery Casing between the tanks (heater) and one in the front-right corner (control cabinet). Everything else must be empty. Then right-click the controller with a Configurator. Total: 17 casing, 16 pipe blocks. Wrong blocks are shown with red particles.";
+        String build = "Oil Refinery is a 5x3x3 multiblock (5 wide, 3 deep, 3 high). Place the Refinery Controller in the middle of the front edge, facing you. Layer 1 (ground): 5x3 Steel Casing with the controller in the front middle. Layers 2-3: two 2x2x2 tanks of Refinery Pipe Blocks in the back-left and back-right corners. Layer 2: one Steel Casing between the tanks (heater) and one in the front-right corner (control cabinet). Everything else must be empty. Then right-click the controller with a Configurator. Total: 16 Steel Casing, 16 pipe blocks. Wrong blocks are shown with red particles.";
         String ports = "Formed refinery ports (ground level): gas in on the LEFT side (middle), items in on the LEFT side (front), energy at the BACK (middle), output on the RIGHT side: Cryo Fuel (fluid) in the middle, Rocket Fuel Blend (gas) at the back. 1 mB gas -> 1 mB product, 20 mB/t, 1 additive per 250 mB. Breaking it gives back all the blocks.";
-        for (var b : java.util.List.of(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CONTROLLER, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CASING, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE)) {
+        for (var b : java.util.List.of(pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CONTROLLER, mekanism.common.registries.MekanismBlocks.STEEL_CASING, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE)) {
             registration.addIngredientInfo(new ItemStack(b.asItem()), VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.literal(build),
                   net.minecraft.network.chat.Component.literal(ports), net.minecraft.network.chat.Component.literal(chain), net.minecraft.network.chat.Component.literal(cryo));
         }
-        String tower = "Separation Tower is a 4x4x10 multiblock (4 wide, 4 deep, 10 high). Place the Separation Tower Controller on the front edge, second block from the right, facing you. Layer 1 (ground): 4x4 Refinery Casing with the controller. Column: 2x2 Refinery Pipe Blocks, 9 high, in the middle of the back half (directly behind the controller and the block to its left), on top of the ground layer. Layer 2: 2 Refinery Casing in the front-right column of the footprint (front corner and the block behind it). Everything else must be empty. Right-click the controller with a Configurator. Total: 17 casing, 36 pipe blocks.";
+        String tower = "Separation Tower is a 4x4x10 multiblock (4 wide, 4 deep, 10 high). Place the Separation Tower Controller on the front edge, second block from the right, facing you. Layer 1 (ground): 4x4 Steel Casing with the controller. Column: 2x2 Refinery Pipe Blocks, 9 high, in the middle of the back half (directly behind the controller and the block to its left), on top of the ground layer. Layer 2: 2 Steel Casing in the front-right column of the footprint (front corner and the block behind it). Everything else must be empty. Right-click the controller with a Configurator. Total: 17 Steel Casing, 36 pipe blocks.";
         String towerPorts = "Separation Tower ports (ground level): Rocket Fuel Blend in on the LEFT side (second from front), energy at the BACK, Rocket Fuel out on the RIGHT side (third from front), Ethene out on the RIGHT side (back). 20 mB/t of blend.";
-        for (var b : java.util.List.of(pl.sternik.mekrocketry.common.MRBlocks.SEPARATION_CONTROLLER, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_CASING, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE)) {
+        for (var b : java.util.List.of(pl.sternik.mekrocketry.common.MRBlocks.SEPARATION_CONTROLLER, mekanism.common.registries.MekanismBlocks.STEEL_CASING, pl.sternik.mekrocketry.common.MRBlocks.REFINERY_PIPE)) {
             registration.addIngredientInfo(new ItemStack(b.asItem()), VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.literal(tower),
                   net.minecraft.network.chat.Component.literal(towerPorts), net.minecraft.network.chat.Component.literal(chain));
         }

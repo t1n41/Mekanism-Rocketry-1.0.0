@@ -40,7 +40,6 @@
   "container.mekanism_rocketry.oil_rig": "Oil Drilling Rig",
   "container.mekanism_rocketry.oil_refinery": "Oil Refinery",
   "gui.mekanism_rocketry.rig.none": "Reservoir: none",
-  "block.mekanism_rocketry.refinery_casing": "Refinery Casing",
   "block.mekanism_rocketry.refinery_pipe": "Refinery Pipe Block",
   "block.mekanism_rocketry.refinery_controller": "Refinery Controller",
   "block.mekanism_rocketry.separation_tower": "Separation Tower",
