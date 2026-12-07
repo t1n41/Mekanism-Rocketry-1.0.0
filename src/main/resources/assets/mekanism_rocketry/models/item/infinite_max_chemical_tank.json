@@ -1,3 +1,22 @@
 {
-  "parent": "mekanism_rocketry:block/tank/infinite_max_chemical_tank"
+  "parent": "mekanism_rocketry:block/tank/infinite_max_chemical_tank",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        -135,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  }
 }
