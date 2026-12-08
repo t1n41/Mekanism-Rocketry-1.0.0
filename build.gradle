@@ -17,6 +17,7 @@ minecraft {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             mods { mekanism_rocketry { source sourceSets.main } }
+            args '-mixin.config=mekanism_rocketry.mixins.json'
         }
         server { args '--nogui' }
         client {
@@ -37,6 +38,8 @@ dependencies {
     compileOnly fg.deobf('mezz.jei:jei-1.20.1-common-api:15.20.0.106')
     compileOnly fg.deobf('mezz.jei:jei-1.20.1-forge-api:15.20.0.106')
     compileOnly fg.deobf('local:mekmm:1.2.1')
+    compileOnly fg.deobf('local:adastra:1.15.20')
+    compileOnly fg.deobf('local:botarium:2.3.4')
     if (project.hasProperty('testrun')) {
         runtimeOnly fg.deobf('local:mekmm:1.2.1')
         runtimeOnly fg.deobf('local:adastra:1.15.20')
@@ -50,5 +53,5 @@ dependencies {
     }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
-jar { manifest { attributes(['Specification-Title': 'mekanism_rocketry', 'Implementation-Version': project.version]) } }
+jar { manifest { attributes(['Specification-Title': 'mekanism_rocketry', 'Implementation-Version': project.version, 'MixinConfigs': 'mekanism_rocketry.mixins.json']) } }
 jar.finalizedBy('reobfJar')

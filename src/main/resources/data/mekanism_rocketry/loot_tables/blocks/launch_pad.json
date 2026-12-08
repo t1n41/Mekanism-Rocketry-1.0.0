@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism_rocketry:launch_pad",
+     "conditions": [
+      {
+       "condition": "minecraft:block_state_property",
+       "block": "mekanism_rocketry:launch_pad",
+       "properties": {
+        "part": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

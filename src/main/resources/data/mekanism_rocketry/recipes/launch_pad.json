@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CPC",
+  "ELE",
+  "CPC"
+ ],
+ "key": {
+  "L": {
+   "item": "ad_astra:launch_pad"
+  },
+  "C": {
+   "item": "mekanism:steel_casing"
+  },
+  "P": {
+   "item": "mekanism:basic_mechanical_pipe"
+  },
+  "E": {
+   "item": "mekanism:basic_universal_cable"
+  }
+ },
+ "result": {
+  "item": "mekanism_rocketry:launch_pad"
+ }
+}

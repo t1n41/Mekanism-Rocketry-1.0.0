@@ -78,5 +78,6 @@
   "container.mekanism_rocketry.cosmic_mid_chemical_tank": "Cosmic Mid Chemical Tank",
   "container.mekanism_rocketry.cosmic_max_chemical_tank": "Cosmic Max Chemical Tank",
   "container.mekanism_rocketry.infinite_mid_chemical_tank": "Infinite Mid Chemical Tank",
-  "container.mekanism_rocketry.infinite_max_chemical_tank": "Infinite Max Chemical Tank"
+  "container.mekanism_rocketry.infinite_max_chemical_tank": "Infinite Max Chemical Tank",
+  "block.mekanism_rocketry.launch_pad": "Mekanism Launch Pad"
 }

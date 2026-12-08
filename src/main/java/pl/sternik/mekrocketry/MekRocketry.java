@@ -19,6 +19,7 @@ public class MekRocketry {
         pl.sternik.mekrocketry.common.MRGases.GASES.register(modBus);
         pl.sternik.mekrocketry.common.tank.ExtraTanks.init();
         MRBlocks.BLOCKS.register(modBus);
+        pl.sternik.mekrocketry.common.launchpad.LaunchPadRegistry.register(modBus);
         MRTiles.TILES.register(modBus);
         MRContainers.CONTAINERS.register(modBus);
         pl.sternik.mekrocketry.common.MRItems.ITEMS.register(modBus);
@@ -43,6 +44,7 @@ public class MekRocketry {
                     out.accept(MRBlocks.REFINERY_CONTROLLER);
                     out.accept(MRBlocks.SEPARATION_CONTROLLER);
                     out.accept(MRBlocks.REFINERY_PIPE);
+                    out.accept(pl.sternik.mekrocketry.common.launchpad.LaunchPadRegistry.PAD_ITEM.get());
                     pl.sternik.mekrocketry.common.tank.ExtraTanks.BLOCKS.values().forEach(b -> out.accept(b));
                     for (var item : pl.sternik.mekrocketry.common.MRItems.ORE_PROCESSING) {
                         out.accept(item.get());
